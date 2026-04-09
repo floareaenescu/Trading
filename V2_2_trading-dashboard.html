@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Trading Dashboard</h1>
+    <ul>
+        <li><a href="#daily">Daily Profit</a></li>
+        <li><a href="#weekly">Weekly Scalping Profit</a></li>
+    </ul>
+
+    <div id="weekly">
+        <h2>Weekly Scalping Profit Chart</h2>
+        <canvas id="weeklyScalpingChart"></canvas>
+    </div>
+
+    <script>
+        // Sample data for the chart
+        const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+        const dailyNetProfit = [1500, 1200, 1700, 1300, 1600];  // Replace with actual data for 2026
+
+        const ctx = document.getElementById('weeklyScalpingChart').getContext('2d');
+        const weeklyScalpingChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: weekdays,
+                datasets: [{
+                    label: 'Net Profit ($)',
+                    data: dailyNetProfit,
+                    backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Net Profit ($)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
